@@ -1,0 +1,39 @@
+{
+  "name": "kv-store-demo",
+  "version": "1.0.0",
+  "description": "Flatfile KV Store Demo with record validation",
+  "main": "index.ts",
+  "scripts": {
+    "dev": "flatfile develop index.ts",
+    "deploy": "flatfile deploy index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@flatfile/api": "^1.21.0",
+    "@flatfile/hooks": "^1.6.0",
+    "@flatfile/http-logger": "^1.0.4",
+    "@flatfile/listener": "^1.1.2",
+    "@flatfile/plugin-job-handler": "^0.8.1",
+    "@flatfile/plugin-record-hook": "^2.0.3",
+    "@flatfile/plugin-space-configure": "^0.10.1",
+    "@flatfile/plugin-xlsx-extractor": "^4.0.6",
+    "@flatfile/util-kv-store": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "flatfile": "^3.11.1",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "keywords": [
+    "flatfile",
+    "data-import",
+    "validation",
+    "kv-store"
+  ],
+  "author": "",
+  "license": "MIT"
+}
