@@ -4,8 +4,8 @@
   "description": "Flatfile KV Store Demo with record validation",
   "main": "index.ts",
   "scripts": {
-    "dev": "flatfile develop index.ts",
-    "deploy": "flatfile deploy index.ts",
+    "dev": "npx flatfile develop index.ts",
+    "deploy": "npx flatfile deploy index.ts",
     "build": "tsc",
     "start": "node dist/index.js"
   },
@@ -22,7 +22,6 @@
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
-    "flatfile": "^3.11.1",
     "typescript": "^5.3.0"
   },
   "engines": {

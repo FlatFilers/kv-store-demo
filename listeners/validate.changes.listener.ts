@@ -3,7 +3,6 @@ import api from "@flatfile/api";
 import { jobHandler } from "@flatfile/plugin-job-handler";
 import { validateChanges } from "../blueprints/actions/validate.changes.action";
 import { kv } from "@flatfile/util-kv-store";
-import { DurableMessagesManager } from "../utils/durable-messages";
 
 
 export const validateChangesListener = jobHandler(`*:${validateChanges.operation}`, async (event, tick) => {
@@ -32,36 +31,31 @@ export const validateChangesListener = jobHandler(`*:${validateChanges.operation
     const changedRecords = changedRecordsResponse.data.records;
 
     await tick(20, `Processing ${changedRecords.length} changed records`);
-
-    const messageManager = new DurableMessagesManager(`validateChangesListener-${sheetId}`);
-    messageManager.clearDurableMessagesForRecords(changedRecords);
     
     for (const record of changedRecords) {
       // Mark every changed record
-      messageManager.addDurableMessage(record, "first_name", {
+      record.values.first_name.messages = [{
         type: "warn",
         message: "This record was changed.",
-      });
+      }];
 
       // If the person is under 18, add a warning message
       if (record.values.dob?.value) {
         const date = new Date(record.values.dob.value as string);
         
         if (date > new Date(Date.now() - 18 * 365 * 24 * 60 * 60 * 1000)) {
-          messageManager.addDurableMessage(record, "dob", {
+          record.values.dob.messages = [{
             type: "warn",
             message: "This person is under 18.",
-          });
+          }];
         }
       }
     }
 
     await tick(80, `Updating records`);
 
-    const modifiedRecords = messageManager.getModifiedRecords();
-
-    if (modifiedRecords.length > 0) {
-      await api.records.update(sheetId, modifiedRecords);
+    if (changedRecords.length > 0) {
+      await api.records.update(sheetId, changedRecords);
     }
 
     // Clear the changed records cache

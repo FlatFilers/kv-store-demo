@@ -30,6 +30,7 @@
     "src",
     "lib",
     "cli-utils",
-    ".git"
+    ".git",
+    "dist"
   ]
 }
